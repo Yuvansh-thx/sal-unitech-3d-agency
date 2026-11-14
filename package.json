@@ -1,0 +1,14 @@
+{
+  "name": "sal-unitech-3d-agency",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Sal-unitech - 3D Creative & Technology Agency",
+  "scripts": {
+    "dev": "vite --port 5174 --open",
+    "start": "vite --port 5174 --open",
+    "preview": "vite preview"
+  },
+  "devDependencies": {
+    "vite": "^6.0.0"
+  }
+}

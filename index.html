@@ -1,0 +1,684 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sal-unitech | Future-Ready 3D Creative & Technology Agency</title>
+  <meta name="description" content="Sal-unitech creates futuristic digital experiences at the intersection between design and technology. 3D WebGL experiences, brand acceleration, and next-gen engineering.">
+  <meta name="keywords" content="Sal-unitech, 3D Web, WebGL, Creative Agency, Technology Studio, 3D Particles, Interactive Web Design">
+  
+  <!-- OpenGraph Metadata -->
+  <meta property="og:title" content="Sal-unitech | Next-Gen Creative & Tech Agency">
+  <meta property="og:description" content="We create digital experiences at the intersection between design and technology, helping clients imagine the future, today.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://images.unsplash.com/photo-1451187580459-43490279c0fa?q=80&w=1200&auto=format&fit=crop">
+
+  <!-- Google Fonts: Syne, Outfit, Space Grotesk -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&family=Syne:wght@700;800;900&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body class="loading-state">
+
+  <!-- Preloader Screen -->
+  <div id="preloader" class="preloader">
+    <div class="preloader-content">
+      <div class="preloader-logo">SAL-UNITECH</div>
+      <div class="preloader-progress-track">
+        <div id="preloader-bar" class="preloader-bar"></div>
+      </div>
+      <div class="preloader-status">
+        <span id="preloader-text">INITIALIZING 3D PARTICLE MATRIX...</span>
+        <span id="preloader-percent">0%</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Custom Magnetic Cursor (as seen in reference video) -->
+  <div id="custom-cursor" class="custom-cursor" aria-hidden="true">
+    <div class="cursor-dot"></div>
+    <div class="cursor-ring"></div>
+  </div>
+
+  <!-- 3D Three.js WebGL Canvas Container -->
+  <div id="webgl-container" class="webgl-container" aria-hidden="true"></div>
+
+  <!-- Ambient Space Vignette Overlay -->
+  <div class="vignette-overlay" aria-hidden="true"></div>
+
+  <!-- Header Navigation -->
+  <header id="main-header" class="site-header">
+    <div class="header-left">
+      <a href="#hero" class="brand-logo" id="brand-logo" aria-label="Sal-unitech Homepage">
+        <span class="logo-text">SAL-UNITECH</span>
+        <span class="logo-dot"></span>
+      </a>
+      <div class="status-badge" aria-label="System status">
+        <span class="status-pulse"></span>
+        <span class="status-text">WEBGL 3.0 // 22K PTS</span>
+      </div>
+    </div>
+
+    <!-- Center Navigation Links -->
+    <nav class="desktop-nav" aria-label="Main Navigation">
+      <ul class="nav-list">
+        <li><a href="#hero" class="nav-link active" data-index="0" id="nav-hero">Home</a></li>
+        <li><a href="#agency" class="nav-link" data-index="1" id="nav-agency">Agency</a></li>
+        <li><a href="#solutions" class="nav-link" data-index="2" id="nav-solutions">Solutions</a></li>
+        <li><a href="#expertise" class="nav-link" data-index="2" id="nav-expertise">Expertise</a></li>
+        <li><a href="#team" class="nav-link" data-index="3" id="nav-team">Team</a></li>
+        <li><a href="#contact" class="nav-link" data-index="4" id="nav-contact">Contact</a></li>
+      </ul>
+    </nav>
+
+    <!-- Header Right Controls -->
+    <div class="header-right">
+      <div class="lang-selector" aria-label="Select Language">
+        <button type="button" class="lang-btn active" id="lang-en" aria-label="English">EN</button>
+        <span class="lang-sep">/</span>
+        <button type="button" class="lang-btn" id="lang-it" aria-label="Italian">IT</button>
+      </div>
+
+      <button type="button" class="btn-talk" id="btn-talk-cta" aria-label="Open project inquiry form">
+        <span class="btn-talk-text">Let's talk</span>
+        <span class="btn-talk-glow"></span>
+      </button>
+
+      <!-- Hamburger Menu Toggle Button -->
+      <button type="button" class="menu-toggle-btn" id="menu-toggle-btn" aria-label="Toggle Fullscreen Menu" aria-expanded="false">
+        <span class="menu-line line-1"></span>
+        <span class="menu-line line-2"></span>
+        <span class="menu-line line-3"></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Fullscreen Navigation Drawer Overlay -->
+  <div id="nav-drawer" class="nav-drawer" aria-hidden="true">
+    <div class="drawer-backdrop" id="drawer-backdrop"></div>
+    <div class="drawer-panel">
+      <div class="drawer-header">
+        <span class="drawer-title">// EXPLORE SAL-UNITECH</span>
+        <button type="button" class="drawer-close-btn" id="drawer-close-btn" aria-label="Close Menu">✕</button>
+      </div>
+      <ul class="drawer-links">
+        <li><a href="#hero" class="drawer-link" data-index="0"><span class="drawer-num">01</span> BOOST BRAND</a></li>
+        <li><a href="#agency" class="drawer-link" data-index="1"><span class="drawer-num">02</span> THE AGENCY</a></li>
+        <li><a href="#solutions" class="drawer-link" data-index="2"><span class="drawer-num">03</span> SOLUTIONS</a></li>
+        <li><a href="#expertise" class="drawer-link" data-index="2"><span class="drawer-num">04</span> EXPERTISE</a></li>
+        <li><a href="#team" class="drawer-link" data-index="3"><span class="drawer-num">05</span> SMART TEAM</a></li>
+        <li><a href="#contact" class="drawer-link" data-index="4"><span class="drawer-num">06</span> WORK WITH US</a></li>
+      </ul>
+      <div class="drawer-footer">
+        <div class="drawer-contact-info">
+          <p class="drawer-label">INQUIRIES</p>
+          <a href="mailto:hello@sal-unitech.com" class="drawer-email">hello@sal-unitech.com</a>
+        </div>
+        <div class="drawer-socials">
+          <a href="#" class="social-link" target="_blank" rel="noopener">LinkedIn</a>
+          <a href="#" class="social-link" target="_blank" rel="noopener">Twitter / X</a>
+          <a href="#" class="social-link" target="_blank" rel="noopener">GitHub</a>
+          <a href="#" class="social-link" target="_blank" rel="noopener">Instagram</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Interactive 3D Shape Switcher HUD (Pills bar at bottom center) -->
+  <div class="shape-hud" id="shape-hud" role="toolbar" aria-label="3D Model Selection">
+    <button type="button" class="shape-pill active" data-shape="0" id="pill-rocket" title="Rocket Spacecraft">
+      <span class="shape-icon">🚀</span>
+      <span class="shape-name">ROCKET</span>
+    </button>
+    <button type="button" class="shape-pill" data-shape="1" id="pill-satellite" title="Orbital Satellite">
+      <span class="shape-icon">🛰️</span>
+      <span class="shape-name">SATELLITE</span>
+    </button>
+    <button type="button" class="shape-pill" data-shape="2" id="pill-sphere" title="Planetary Sphere">
+      <span class="shape-icon">🌐</span>
+      <span class="shape-name">SPHERE</span>
+    </button>
+    <button type="button" class="shape-pill" data-shape="3" id="pill-astronaut" title="Spacewalk Astronaut">
+      <span class="shape-icon">👨‍🚀</span>
+      <span class="shape-name">ASTRONAUT</span>
+    </button>
+    <button type="button" class="shape-pill" data-shape="4" id="pill-vortex" title="Cosmic Singularity">
+      <span class="shape-icon">🌌</span>
+      <span class="shape-name">VORTEX</span>
+    </button>
+  </div>
+
+  <!-- Interactive Ambient Audio Synthesis Widget (Bottom Left, exactly as in video) -->
+  <div class="sound-widget-container" id="sound-widget-container">
+    <button type="button" class="sound-toggle-btn" id="sound-toggle-btn" aria-label="Toggle Cosmic Ambient Audio" aria-pressed="false" title="Toggle Ambient Audio">
+      <div class="sound-bars" aria-hidden="true">
+        <span class="bar bar-1"></span>
+        <span class="bar bar-2"></span>
+        <span class="bar bar-3"></span>
+        <span class="bar bar-4"></span>
+      </div>
+      <div class="sound-rings" aria-hidden="true">
+        <span class="sound-ring ring-1"></span>
+        <span class="sound-ring ring-2"></span>
+      </div>
+    </button>
+    <div class="sound-tooltip" id="sound-tooltip">SOUND: OFF (CLICK TO ENABLE)</div>
+  </div>
+
+  <!-- Main Website Scrollable Chapters -->
+  <main id="main-content" class="main-content">
+
+    <!-- 1. HERO CHAPTER -->
+    <section id="hero" class="content-section hero-section" data-shape-target="0">
+      <div class="section-container">
+        <div class="hero-left-col">
+          <div class="hero-title-group">
+            <h1 class="hero-title">
+              <span class="hero-title-line title-outline">BOOST <span class="title-dot-badge"></span></span>
+              <span class="hero-title-line title-solid">YOUR</span>
+              <span class="hero-title-line title-solid">BRAND</span>
+            </h1>
+          </div>
+
+          <p class="hero-subtext">
+            We create <strong class="highlight-cyan">digital experience</strong> at the intersection between <strong class="highlight-gold">design</strong> and <strong class="highlight-cyan">technology</strong>, helping our clients to <strong class="highlight-white">imagine the future, today</strong>.
+          </p>
+
+          <div class="hero-cta-row">
+            <button type="button" class="btn-primary" id="btn-hero-explore">
+              <span class="btn-text">EXPLORE LAB</span>
+              <span class="btn-icon">→</span>
+            </button>
+            <button type="button" class="btn-secondary" id="btn-hero-contact">
+              <span class="btn-text">CONTACT STUDIO</span>
+            </button>
+          </div>
+
+          <div class="hero-stats-row">
+            <div class="stat-item">
+              <span class="stat-number">22,000+</span>
+              <span class="stat-label">3D PARTICLES</span>
+            </div>
+            <div class="stat-divider"></div>
+            <div class="stat-item">
+              <span class="stat-number">60 FPS</span>
+              <span class="stat-label">WEBGL 3.0</span>
+            </div>
+            <div class="stat-divider"></div>
+            <div class="stat-item">
+              <span class="stat-number">100%</span>
+              <span class="stat-label">BESPOKE CODE</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-right-hint">
+          <div class="drag-hint">
+            <span class="hint-icon">✥</span>
+            <span class="hint-text">DRAG TO ORBIT 3D MODEL</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="scroll-down-hint">
+        <span class="scroll-mouse"><span class="scroll-wheel"></span></span>
+        <span class="scroll-label">SCROLL TO MORPH</span>
+      </div>
+    </section>
+
+    <!-- 2. AGENCY CHAPTER -->
+    <section id="agency" class="content-section agency-section" data-shape-target="1">
+      <div class="section-container">
+        <div class="agency-header-wrap">
+          <p class="eyebrow-running">
+            APPLYING A CROSS-DISCIPLINARY EXPERTISE IN CRAFTING AND EXECUTING TECH-BASED SOLUTIONS
+          </p>
+          <h2 class="section-giant-title">AGENCY</h2>
+          <p class="section-lead-text">
+            We believe that the power of <span class="highlight-gold">creativity</span>, <span class="highlight-cyan">design</span>, and <span class="highlight-white">bleeding-edge technology</span> shapes tomorrow's leading digital ventures. Sal-unitech crafts bespoke digital ecosystems that transform bold visions into living digital art.
+          </p>
+        </div>
+
+        <div class="agency-grid">
+          <article class="interactive-card" id="card-spatial">
+            <div class="card-glow"></div>
+            <span class="card-num">01 / DISCOVERY</span>
+            <h3 class="card-title">Spatial Web Experiences</h3>
+            <p class="card-desc">Pushing the boundaries of the browser canvas with real-time particle physics, procedural geometries, and GPU-accelerated graphics.</p>
+            <div class="card-tags">
+              <span class="tag">WebGL</span>
+              <span class="tag">Three.js</span>
+              <span class="tag">GLSL Shaders</span>
+            </div>
+          </article>
+
+          <article class="interactive-card" id="card-engineering">
+            <div class="card-glow"></div>
+            <span class="card-num">02 / ARCHITECTURE</span>
+            <h3 class="card-title">Creative Engineering</h3>
+            <p class="card-desc">Architecting robust full-stack solutions with ultra-fast latency, clean composable design tokens, and modular maintainability.</p>
+            <div class="card-tags">
+              <span class="tag">Full-Stack</span>
+              <span class="tag">Web Audio</span>
+              <span class="tag">Micro-Engines</span>
+            </div>
+          </article>
+
+          <article class="interactive-card" id="card-acceleration">
+            <div class="card-glow"></div>
+            <span class="card-num">03 / VELOCITY</span>
+            <h3 class="card-title">Brand Acceleration</h3>
+            <p class="card-desc">Synthesizing bold identity typography with kinetic micro-interactions that captivate premium global audiences.</p>
+            <div class="card-tags">
+              <span class="tag">UI/UX</span>
+              <span class="tag">Motion</span>
+              <span class="tag">Interactive Labs</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. SOLUTIONS CHAPTER -->
+    <section id="solutions" class="content-section solutions-section" data-shape-target="1">
+      <div class="section-container">
+        <div class="solutions-header">
+          <h2 class="section-giant-title">SOLUTIONS</h2>
+          <p class="section-lead-text">
+            We empower brands with innovative digital solutions, crafting user-centric experiences that redefine industry standards.
+          </p>
+        </div>
+
+        <div class="solutions-list">
+          <div class="solution-row">
+            <div class="sol-left">
+              <span class="sol-index">01</span>
+              <h3 class="sol-name">Immersive WebGL & 3D Interactive</h3>
+            </div>
+            <div class="sol-mid">
+              <p>Tailored real-time 3D visualizations, interactive product showcases, and kinetic particle systems that mesmerize users and drive viral engagement.</p>
+            </div>
+            <div class="sol-right">
+              <span class="sol-pill">GPU ACCELERATED</span>
+            </div>
+          </div>
+
+          <div class="solution-row">
+            <div class="sol-left">
+              <span class="sol-index">02</span>
+              <h3 class="sol-name">Enterprise Full-Stack Platforms</h3>
+            </div>
+            <div class="sol-mid">
+              <p>Scalable cloud infrastructure, headless CMS architectures, real-time data streaming, and mission-critical web applications built for speed.</p>
+            </div>
+            <div class="sol-right">
+              <span class="sol-pill">CLOUD NATIVE</span>
+            </div>
+          </div>
+
+          <div class="solution-row">
+            <div class="sol-left">
+              <span class="sol-index">03</span>
+              <h3 class="sol-name">Spatial Sound & Generative Media</h3>
+            </div>
+            <div class="sol-mid">
+              <p>Dynamic audio synthesizers, generative visual assets, procedural shaders, and interactive multimedia experiences built right into the browser.</p>
+            </div>
+            <div class="sol-right">
+              <span class="sol-pill">WEB AUDIO API</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. AREA OF EXPERTISE CHAPTER (Exact match of video frame 08) -->
+    <section id="expertise" class="content-section expertise-section" data-shape-target="2">
+      <!-- Running Outlined Marquee as seen in Frame 07 -->
+      <div class="marquee-track" aria-hidden="true">
+        <div class="marquee-inner">
+          <span class="marquee-text outline-text">Area of expertise</span>
+          <span class="marquee-text solid-text">Area of expertise</span>
+          <span class="marquee-text outline-text">Area of expertise</span>
+          <span class="marquee-text solid-text">Area of expertise</span>
+          <span class="marquee-text outline-text">Area of expertise</span>
+          <span class="marquee-text solid-text">Area of expertise</span>
+        </div>
+      </div>
+
+      <div class="section-container">
+        <!-- 4 Columns matching frame 08 in video -->
+        <div class="expertise-columns-grid">
+          
+          <!-- Column 1: Strategy -->
+          <div class="expertise-col" id="col-strategy">
+            <h3 class="col-heading">Strategy</h3>
+            <ul class="expertise-list">
+              <li class="expertise-item">
+                <span class="item-bullet"></span>
+                <span class="item-name">Brand Direction</span>
+              </li>
+              <li class="expertise-item">
+                <span class="item-bullet"></span>
+                <span class="item-name">Technology Strategy</span>
+              </li>
+              <li class="expertise-item">
+                <span class="item-bullet"></span>
+                <span class="item-name">Research & Development</span>
+              </li>
+              <li class="expertise-item">
+                <span class="item-bullet"></span>
+                <span class="item-name">Product Architecture</span>
+              </li>
+              <li class="expertise-item">
+                <span class="item-bullet"></span>
+                <span class="item-name">Venture Design</span>
+              </li>
+            </ul>
+          </div>
+
+          <!-- Column 2: Creative -->
+          <div class="expertise-col" id="col-creative">
+            <h3 class="col-heading">Creative</h3>
+            <ul class="expertise-list">
+              <li class="expertise-item">
+                <span class="item-bullet"></span>
+                <span class="item-name">Art Direction</span>
+              </li>
+              <li class="expertise-item">
+                <span class="item-bullet"></span>
+                <span class="item-name">UI/UX Design</span>
+              </li>
+              <li class="expertise-item">
+                <span class="item-bullet"></span>
+                <span class="item-name">Motion Design</span>
+              </li>
+              <li class="expertise-item">
+                <span class="item-bullet"></span>
+                <span class="item-name">Illustration</span>
+              </li>
+              <li class="expertise-item">
+                <span class="item-bullet"></span>
+                <span class="item-name">Spatial Systems</span>
+              </li>
+            </ul>
+          </div>
+
+          <!-- Column 3: Tech -->
+          <div class="expertise-col" id="col-tech">
+            <h3 class="col-heading">Tech</h3>
+            <ul class="expertise-list">
+              <li class="expertise-item">
+                <span class="item-bullet"></span>
+                <span class="item-name">Web Development</span>
+              </li>
+              <li class="expertise-item">
+                <span class="item-bullet"></span>
+                <span class="item-name">WebGL & 3D Interactive</span>
+              </li>
+              <li class="expertise-item">
+                <span class="item-bullet"></span>
+                <span class="item-name">Full-Stack Architecture</span>
+              </li>
+              <li class="expertise-item">
+                <span class="item-bullet"></span>
+                <span class="item-name">AI & Automation</span>
+              </li>
+              <li class="expertise-item">
+                <span class="item-bullet"></span>
+                <span class="item-name">High-Performance Cloud</span>
+              </li>
+            </ul>
+          </div>
+
+          <!-- Column 4: Production -->
+          <div class="expertise-col" id="col-production">
+            <h3 class="col-heading">Production</h3>
+            <ul class="expertise-list">
+              <li class="expertise-item">
+                <span class="item-bullet"></span>
+                <span class="item-name">3D Modelling</span>
+              </li>
+              <li class="expertise-item">
+                <span class="item-bullet"></span>
+                <span class="item-name">3D Animation</span>
+              </li>
+              <li class="expertise-item">
+                <span class="item-bullet"></span>
+                <span class="item-name">Video Production</span>
+              </li>
+              <li class="expertise-item">
+                <span class="item-bullet"></span>
+                <span class="item-name">Photo Production</span>
+              </li>
+              <li class="expertise-item">
+                <span class="item-bullet"></span>
+                <span class="item-name">Interactive Audio</span>
+              </li>
+            </ul>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. OUR SMART TEAM CHAPTER (Exact match of video frame 09 and 10) -->
+    <section id="team" class="content-section team-section" data-shape-target="3">
+      <div class="section-container">
+        <div class="team-header-wrap">
+          <h2 class="section-giant-title">
+            <span class="outline-text">OUR</span>
+            <span class="outline-text">SMART</span>
+            <span class="solid-text">TEAM</span>
+          </h2>
+          <p class="section-lead-text">
+            Living well to work better. Committed to solid and ethical collaborations in a remote working environment, we ensure our structure is dynamic.
+          </p>
+        </div>
+
+        <!-- Team Members Roster with Interactive Hover Profiles -->
+        <div class="team-roster-grid">
+          
+          <div class="team-card" id="member-andrea">
+            <div class="team-card-inner">
+              <span class="member-role">3D Visual Artist • Video Production</span>
+              <h3 class="member-name">Andrea</h3>
+              <p class="member-bio">Master of 3D spatial environments, cinematic rendering, and particle dynamics.</p>
+              <div class="member-badge">LEAD 3D</div>
+            </div>
+          </div>
+
+          <div class="team-card active-spotlight" id="member-riccardo">
+            <div class="team-card-inner">
+              <span class="member-role">Creative Developer • WebGL</span>
+              <h3 class="member-name">Riccardo</h3>
+              <p class="member-bio">Bridging mathematics and aesthetic excellence through custom Three.js engines.</p>
+              <div class="member-badge">CREATIVE DEV</div>
+            </div>
+          </div>
+
+          <div class="team-card" id="member-elisabetta">
+            <div class="team-card-inner">
+              <span class="member-role">IT Expert • Full Stack Lead</span>
+              <h3 class="member-name">Elisabetta</h3>
+              <p class="member-bio">Architecting distributed, low-latency microservices with rock-solid security.</p>
+              <div class="member-badge">FULL-STACK</div>
+            </div>
+          </div>
+
+          <div class="team-card" id="member-marcus">
+            <div class="team-card-inner">
+              <span class="member-role">Motion & Interactive Sound</span>
+              <h3 class="member-name">Marcus</h3>
+              <p class="member-bio">Crafting organic generative audio, haptic micro-interactions, and fluid UI pacing.</p>
+              <div class="member-badge">AUDIO / MOTION</div>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Horizontal Running Team Ticker as in Frame 09 -->
+        <div class="team-ticker-wrap" aria-hidden="true">
+          <div class="team-ticker">
+            <span class="ticker-name outline-text">Pasquale</span>
+            <span class="ticker-dot">•</span>
+            <span class="ticker-name solid-text">Adriano</span>
+            <span class="ticker-dot">•</span>
+            <span class="ticker-name outline-text">Francesco</span>
+            <span class="ticker-dot">•</span>
+            <span class="ticker-name solid-text">Elisabetta</span>
+            <span class="ticker-dot">•</span>
+            <span class="ticker-name outline-text">Riccardo</span>
+            <span class="ticker-dot">•</span>
+            <span class="ticker-name solid-text">Andrea</span>
+            <span class="ticker-dot">•</span>
+            <span class="ticker-name outline-text">Pasquale</span>
+            <span class="ticker-dot">•</span>
+            <span class="ticker-name solid-text">Adriano</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. CONTACT & WORK WITH US CHAPTER (Exact match of video frame 12) -->
+    <section id="contact" class="content-section contact-section" data-shape-target="4">
+      <div class="section-container">
+        
+        <div class="contact-top">
+          <span class="work-with-us-label">work with us:</span>
+          <!-- Giant Click-to-Copy & Open Modal Email Headline as in Frame 12 -->
+          <a href="mailto:hello@sal-unitech.com" class="giant-contact-email" id="giant-contact-email" title="Click to copy email or start project">
+            <span class="email-text">hello@sal-unitech.com</span>
+            <span class="email-copy-badge" id="email-copy-badge">CLICK TO COPY</span>
+          </a>
+        </div>
+
+        <!-- Locations / Headquarters matching video bottom layout -->
+        <div class="locations-divider"></div>
+        <div class="locations-row">
+          
+          <div class="loc-col" id="loc-hq">
+            <h4 class="loc-title">Headquarters</h4>
+            <p class="loc-city">San Francisco</p>
+            <p class="loc-addr">550 Montgomery St, Floor 8<br>San Francisco, CA 94111</p>
+          </div>
+
+          <div class="loc-col" id="loc-europe">
+            <h4 class="loc-title">Europe Studio</h4>
+            <p class="loc-city">Rome & Bologna</p>
+            <p class="loc-addr">Via Volta 13<br>40017 San Giovanni in Persiceto</p>
+          </div>
+
+          <div class="loc-col" id="loc-modena">
+            <h4 class="loc-title">Modena Tech Hub</h4>
+            <p class="loc-city">Modena</p>
+            <p class="loc-addr">Via Corriera 16<br>41033 Concordia sulla secchia</p>
+          </div>
+
+          <div class="loc-col" id="loc-inquiry">
+            <h4 class="loc-title">New Partnerships</h4>
+            <button type="button" class="btn-primary" id="btn-start-project-footer">
+              <span class="btn-text">START A PROJECT</span>
+              <span class="btn-icon">→</span>
+            </button>
+          </div>
+
+        </div>
+
+        <div class="footer-bottom-bar">
+          <p class="copyright-text">© Copyright 2026 Sal-unitech. All rights reserved.</p>
+          <div class="footer-tech-specs">
+            <span>ENGINE: THREE.JS R128</span>
+            <span>•</span>
+            <span>AUDIO: WEB AUDIO API</span>
+            <span>•</span>
+            <span>STYLING: VANILLA CSS</span>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Interactive Project Inquiry Modal (Dialog element compliant with modern web guidance) -->
+  <dialog id="project-modal" class="project-modal" closedby="any" aria-labelledby="modal-title">
+    <div class="modal-card">
+      <div class="modal-header">
+        <div>
+          <span class="modal-subtitle">// NEW PROJECT INQUIRY</span>
+          <h2 id="modal-title" class="modal-title">Let's craft the future.</h2>
+        </div>
+        <button type="button" class="modal-close-btn" id="modal-close-btn" aria-label="Close dialog">✕</button>
+      </div>
+
+      <form id="project-inquiry-form" class="inquiry-form" method="dialog">
+        <div class="form-group">
+          <label for="client-name" class="form-label">YOUR NAME</label>
+          <input type="text" id="client-name" name="client_name" class="form-input" placeholder="Elon Musk" required autocomplete="name">
+        </div>
+
+        <div class="form-group">
+          <label for="client-email" class="form-label">YOUR EMAIL</label>
+          <input type="email" id="client-email" name="client_email" class="form-input" placeholder="elon@x.com" required autocomplete="email">
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">SERVICES REQUIRED</label>
+          <div class="services-checkbox-grid">
+            <label class="service-chip">
+              <input type="checkbox" name="services" value="3d_webgl" checked>
+              <span>3D WebGL / Spatial</span>
+            </label>
+            <label class="service-chip">
+              <input type="checkbox" name="services" value="creative_dev">
+              <span>Creative Dev</span>
+            </label>
+            <label class="service-chip">
+              <input type="checkbox" name="services" value="brand_strategy">
+              <span>Brand Strategy</span>
+            </label>
+            <label class="service-chip">
+              <input type="checkbox" name="services" value="full_stack">
+              <span>Full-Stack Platform</span>
+            </label>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="project-budget" class="form-label">ESTIMATED BUDGET</label>
+          <select id="project-budget" name="budget" class="form-select">
+            <option value="15k_30k">$15,000 - $30,000</option>
+            <option value="30k_60k" selected>$30,000 - $60,000</option>
+            <option value="60k_100k">$60,000 - $100,000</option>
+            <option value="enterprise">$100,000+</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="project-details" class="form-label">PROJECT BRIEF</label>
+          <textarea id="project-details" name="project_details" class="form-textarea" rows="3" placeholder="Tell us about your brand vision, key milestones, and inspirations..."></textarea>
+        </div>
+
+        <div class="modal-actions">
+          <button type="submit" class="btn-primary" id="btn-submit-inquiry">
+            <span class="btn-text">TRANSMIT BRIEF</span>
+            <span class="btn-icon">⚡</span>
+          </button>
+        </div>
+      </form>
+    </div>
+  </dialog>
+
+  <!-- Notification Toast Container -->
+  <div id="toast-container" class="toast-container" aria-live="polite"></div>
+
+  <!-- Scripts -->
+  <script src="js/three.min.js"></script>
+  <script src="js/particles.js"></script>
+  <script src="js/audio.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
