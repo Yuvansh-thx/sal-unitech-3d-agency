@@ -5,6 +5,7 @@
   "description": "Sal-unitech - 3D Creative & Technology Agency",
   "scripts": {
     "dev": "vite --port 5174 --open",
+    "build": "vite build",
     "start": "vite --port 5174 --open",
     "preview": "vite preview"
   },

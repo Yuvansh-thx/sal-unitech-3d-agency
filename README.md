@@ -1,6 +1,7 @@
 <div align="center">
 
 # 🚀 SAL-UNITECH
+
 ### Future-Ready 3D Creative & Technology Agency
 
 [![Three.js](https://img.shields.io/badge/Three.js-r128-black?style=for-the-badge&logo=three.js)](https://threejs.org/)
@@ -34,6 +35,7 @@ Here is a live preview showing the preloader initialization, dynamic mouse parti
 ## 📸 Visual Walkthrough & Screenshots
 
 ### 1. Hero Section — 3D Particle Rocket & Orbit Field
+
 Featuring 22,000 glowing particles configured into an angled orbital rocket with electric cyan thruster trails and interactive mouse rotation physics.
 
 ![01 Hero Section - 3D Particle Rocket](./screenshots/01-hero-rocket.png)
@@ -41,6 +43,7 @@ Featuring 22,000 glowing particles configured into an angled orbital rocket with
 ---
 
 ### 2. Agency Section — Morphing Satellite & Mission Narrative
+
 As you scroll, the particle matrix smoothly interpolates into a deep-space communications satellite with solar array geometries.
 
 ![02 Agency Section - Satellite](./screenshots/02-agency-satellite.png)
@@ -48,6 +51,7 @@ As you scroll, the particle matrix smoothly interpolates into a deep-space commu
 ---
 
 ### 3. Solutions & Interactive Capabilities
+
 Glassmorphic cards detailing immersive digital solutions, spatial computing, AI interfaces, and brand acceleration.
 
 ![03 Solutions Grid](./screenshots/03-solutions-grid.png)
@@ -55,6 +59,7 @@ Glassmorphic cards detailing immersive digital solutions, spatial computing, AI 
 ---
 
 ### 4. Technical Expertise — 3D Cosmic Particle Sphere
+
 The particle system morphs into a pulsating cosmic sphere, highlighting technical proficiencies, latency metrics, and architecture.
 
 ![04 Expertise - Cosmic Sphere](./screenshots/04-expertise-sphere.png)
@@ -62,6 +67,7 @@ The particle system morphs into a pulsating cosmic sphere, highlighting technica
 ---
 
 ### 5. Creative Leadership & Team — 3D Astronaut
+
 A procedural particle astronaut formation visualizing the creative technologists and architects behind the agency.
 
 ![05 Team - Astronaut Formation](./screenshots/05-team-astronaut.png)
@@ -69,6 +75,7 @@ A procedural particle astronaut formation visualizing the creative technologists
 ---
 
 ### 6. Contact & Cosmic Vortex
+
 An infinite gravitational particle vortex with an interactive project inquiry console.
 
 ![06 Contact - Cosmic Vortex](./screenshots/06-contact-vortex.png)
@@ -94,34 +101,38 @@ An infinite gravitational particle vortex with an interactive project inquiry co
 
 ## 🛠️ Tech Stack
 
-| Technology | Purpose |
-| :--- | :--- |
-| **[Three.js](https://threejs.org/)** | WebGL 3D rendering, particle shaders, camera mathematics |
-| **[Vite](https://vitejs.dev/)** | High-performance build tool and local development environment |
-| **[Web Audio API](https://developer.mozilla.org/en-US/docs/Web/API/Web_Audio_API)** | Real-time procedural ambient sound generator |
-| **Vanilla JavaScript (ES6+)** | Modular logic, custom cursor, scroll observers, particle engines |
-| **CSS3 / PostCSS** | Cyberpunk design system, CSS variables, glassmorphism filters |
+| Technology                                                                          | Purpose                                                          |
+| :---------------------------------------------------------------------------------- | :--------------------------------------------------------------- |
+| **[Three.js](https://threejs.org/)**                                                | WebGL 3D rendering, particle shaders, camera mathematics         |
+| **[Vite](https://vitejs.dev/)**                                                     | High-performance build tool and local development environment    |
+| **[Web Audio API](https://developer.mozilla.org/en-US/docs/Web/API/Web_Audio_API)** | Real-time procedural ambient sound generator                     |
+| **Vanilla JavaScript (ES6+)**                                                       | Modular logic, custom cursor, scroll observers, particle engines |
+| **CSS3 / PostCSS**                                                                  | Cyberpunk design system, CSS variables, glassmorphism filters    |
 
 ---
 
 ## 🚀 Quick Start Guide
 
 ### Prerequisites
+
 - [Node.js](https://nodejs.org/) (version 18+ recommended)
 - [npm](https://www.npmjs.com/) (version 9+ recommended)
 
 ### 1. Clone the Repository
+
 ```bash
 git clone https://github.com/Yuvansh-thx/sal-unitech-3d-agency.git
 cd sal-unitech-3d-agency
 ```
 
 ### 2. Install Dependencies
+
 ```bash
 npm install
 ```
 
 ### 3. Launch Development Server
+
 ```bash
 npm run dev
 ```
@@ -129,6 +140,7 @@ npm run dev
 Open [http://localhost:5174/](http://localhost:5174/) in your browser to explore the 3D universe.
 
 ### 4. Build for Production
+
 ```bash
 npm run build
 npm run preview
