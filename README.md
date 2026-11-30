@@ -4,6 +4,7 @@
 
 ### Future-Ready 3D Creative & Technology Agency
 
+[![Vercel Deployment](https://img.shields.io/badge/Vercel-Deployed-black?style=for-the-badge&logo=vercel)](https://sal-unitech-3d-agency.vercel.app)
 [![Three.js](https://img.shields.io/badge/Three.js-r128-black?style=for-the-badge&logo=three.js)](https://threejs.org/)
 [![WebGL](https://img.shields.io/badge/WebGL-3.0_Enabled-990000?style=for-the-badge&logo=webgl)](https://www.khronos.org/webgl/)
 [![Vite](https://img.shields.io/badge/Vite-6.x-646CFF?style=for-the-badge&logo=vite&logoColor=white)](https://vitejs.dev/)
@@ -11,7 +12,8 @@
 [![License](https://img.shields.io/badge/License-MIT-blue?style=for-the-badge)](LICENSE)
 
 <p align="center">
-  <b>An immersive, next-generation digital experience powered by a procedural 3D particle engine morphing across 22,000+ WebGL particles.</b>
+  <b>An immersive, next-generation digital experience powered by a procedural 3D particle engine morphing across 22,000+ WebGL particles.</b><br>
+  🌐 <b>Live URL:</b> <a href="https://sal-unitech-3d-agency.vercel.app"><b>https://sal-unitech-3d-agency.vercel.app</b></a>
 </p>
 
 </div>
